@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=yes,minimal-ui">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+	<!-- Primera frase corrida a la derecha (Apa) -->
+
+	<style>
+		.first-word{
+			margin-left: 3em;
+		}
+   </style>
+
+   <!-- Sangria francesa -->
+
+   <style>
+	.hanging-indent {
+	  text-indent: -1.5em;
+	  margin-left: 1.5em;
+	}
+	</style>
+
+	<title>Q&Magazine</title>
+	<!-- se precarga la imagen utilizada para el cargador del libro, en caso de que se utilice -->
+	<!-- <link rel="preload" as="image" href="Bolte_img/Logo_Sin_Sombra/QM (1).png">
+
+	<!-- configuración del libro -->
+	<script>
+	window.book_config = {
+		// parámetro que indica si los capítulos, secciones y figura se auto numeran
+		// para que los capítulos se auto numeren deben utilizar la etiqueta <h1>
+		// para que las secciones se auto numeren deben utilizar la etiqueta <h2>
+		auto_numerate_sections_and_figures: true,
+		// parámetro para que los interactivos se muestren a pantalla completa al presionar el botón de la esquina superior derecha
+		open_interactives_fullscreen: true,
+		// parámetro para usar el id de las referencias bibliográficas en lugar de la autonumeración
+		bibitem_ref_id: false,
+	}
+	</script>
+
+  <!-- núcleo del libro interactivo -->
+  <link rel="stylesheet" href="book/css/style.css" type="text/css">
+  <script type="text/javascript" src="book/js/book.js" charset="utf-8"></script>
+  
+  <!-- personalización del usuario -->
+  <link rel="stylesheet" href="extra/fonts.css" type="text/css">
+  <link rel="stylesheet" href="extra/style.css" type="text/css">
+  <link rel="stylesheet" href="extra/mis_estilos.css" type="text/css">
+
+  <!-- inclusión de la biblioteca KaTex -->
+  <link rel="stylesheet" type="text/css" href="extra/katex/katex.min.css"/>
+  <script src="extra/katex/katex.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="extra/katex/copy-tex.min.css"/>
+  <script src="extra/katex/copy-tex.min.js"></script>
+  <script src="extra/katex/auto-render.min.js" ></script>
+
+  <!-- Opcional en caso de requerir fórmulas químicas -->
+  <script src="extra/katex/mhchem.min.js"></script>
+  
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    renderMathInElement(document.body, {
+      delimiters: [ {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}, {left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false} ]
+    });
+  });
+  </script>
+</head>
+
+<body>
+	
+	<div id="book_loader_container">
+		<!-- se utiliza un elemento para que funcione como cargador del libro -->
+		<div id="book_loader"></div>
+		<!-- y se indica la imagen a utilizar para personalizar el libro -->
+		<img src="imagenes_portada/Portada.png" width="20%" style="padding-left:1em;">
+	</div> 
+
+  <div id="book_container">
+    <div id="btn_back_page"></div>
+    <div id="btn_next_page"></div>
+    <button id="go_to_table_of_content"></button>
+    
+    <button id="btn_config"></button>
+    <div id="config_options">
+      <div id="dark_light_mode"></div>	  
+	  <div style="display:inline; text-align:center;"><button align="center" id="tool_chatgpt" onclick="openInteractive('https://chatgpt.com/g/g-1E7Z6Q2XF-gpt-chat-espanol','900','600');"></button></div> 
+    </div>
+
+    <!-- si este elemento no esta presente, el botón de la tabla de contenido lleva a la primera página con un elemento class="toc_link" -->
+    <div id="table_of_content"></div>
+
+    <div id="pages_container">
+      <!--  -->
+    <div class="page" style="background-color:transparent;"></div>
+	<!-- Portada -->
+    <div class="page invertcolor" style="margin:0; padding:0; background-size:100% 100%; background-repeat:no-repeat; background-position:center; background-image:url(imagenes_portada/QM.png);"></div>
+    <!-- init-page-num="true" es un parámetro que indica que a partir de esta página comienza la numeración -->
+    <!-- inicialmente los números de las páginas se numeran con numerales romanos -->
+    <!-- num="" es un parámetro que indica que esta página no lleva numeración visible -->
+   
+	<div class="page" num=""></div>
+	<div class="page" style="display:flex; align-items:center; justify-content:center;">
+        <a style="width:50%" target="_blank" href="https://proyectodescartes.org/iCartesiLibri/ciencias-naturales.htm"><img src="Bolte_img/icartesilibri_logo.svg" width="100%"></a>
+    </div>
+
+	<div class="page" init-page-num="true" num=""  style="font-size:15px"><br>
+		<br><br></brZ><p align="center"><img src="Bolte_img/Logo_sombreado/QM (3).png" width="50%"></p>
+		<br><br><p align="center"><a class="tooltip"><font color="blue"><b>Comité técnico:</b></font></a></p>
+		<p align="center">Jean P. Morán-Zabala<br> César Augusto Rodríguez Ledesma<br></p><br>
+		<p align="center"><a class="tooltip"><font color="blue"><b>Comité editorial:</b></font></a></p>
+   		<p align="center">Juan M. Cogollo-Flórez<br> Andrea L. Flórez-Rendón<br> Cristian G. Gómez-Marín<br> Jean P. Morán-Zabala</p><br>
+		<p align="center"><a class="tooltip"><font color="blue"><b>Diseño gráfico:</b></font></a></p>
+   		<p align="center">Miltón César Rodríguez García</p><br>
+		<p align="center" style="font-size: 10px;">Código JavaScript para el libro: <a href="https://github.com/jlongi/libro_interactivo" target="_blank">Joel Espinosa Longi</a>, <a href="https://www.matem.unam.mx/" target="_blank">IMATE</a>, UNAM.
+		<p align="center" style="font-size: 10px;">Recursos interactivos: <a href="https://descartes.matem.unam.mx/" target="_blank">DescartesJS</a><br> Fuentes: <a href="https://fonts.google.com/specimen/Lato" target="_blank">Lato</a> y <a href="https://fonts.google.com/specimen/Ubuntu+Mono" target="_blank">UbuntuMono</a><br></p>
+		<p align="center" style="font-size: 10px;"><br> Red Educativa Digital Descartes<br> Medellín (Colombia) <br> <a href="mailto:descartes@proyectodescartes.org?Subject=Fondo editorial"> descartes@proyectodescartes.org</a><br><a href="https://proyectodescartes.org/descartescms/" target="_blank">https://proyectodescartes.org</a><br><a href="https://proyectodescartes.org/iCartesiLibri/index.htm" target="_blank">https://proyectodescartes.org/iCartesiLibri/index.htm</a><br><br><a class="tooltip"></p>
+		<p align="center" style="font-size:10px; position: absolute; bottom: 30px; left: 3px; right:0;"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0" target="_blank"><img src="Bolte_img/by-nc-sa.svg" style="height:40px; width:110px" /></a><br>Esta obra está bajo una licencia Creative Commons 4.0 internacional: Reconocimiento-No Comercial-Compartir Igual.</p>
+    </div>
+
+    <div class="page" num=""  style="font-size:15px">
+		<br><br><p align="center"><a class="tooltip"><font color="blue"><b>INSTITUCIÓN UNIVERSITARIA ITM</b></font></a></p><br>
+		<p align="justified"><b>Quality & Metrology Magazine (Q&Magazine)</b> divulga las contribuciones de estudiantes, docentes y egresados del Departamento de Calidad y Producción en las áreas de calidad y metrología.<br><br></p>
+		<p align="center"><a class="tooltip"><font color="blue"><b>© INSTITUCIÓN UNIVERSITARIA ITM</b></font></a></p>
+		<p align="justified">Publicación de los programas de Tecnología en Control de la Calidad e Ingeniería de la Calidad.</p><br>
+		<p align="center"><a class="tooltip"><font color="blue"><b>Rector</b></font></a></p>
+		<p align="center">Alejandro Villa Gómez</p>
+		<p align="center"><a class="tooltip"><font color="blue"><b>Decano Facultad de Ciencias Económicas y Administrativas</b></font></a></p>
+		<p align="center">Conrado Augusto Serna Urán</p>
+		<p align="center"><a class="tooltip"><font color="blue"><b>Jefe Departamento de Calidad y Producción</b></font></a></p>
+		<p align="center">Conrado Augusto Serna Urán (ad hoc)</p>
+		<p align="center"><a class="tooltip"><font color="blue"><b>Departamento de Calidad y Producción</b></font></a></p>
+		<p align="center">Facultad de Ciencias Económicas y Administrativas</p><br>
+		<p align="center" style="position: absolute; bottom: 70px; left:0; right:0;">
+				   <!-- <img src="https://visitor-badge.laobi.icu/badge?page_id=QM3_cesar_rodriguez&color=green&title=Visitas" alt="Contador de visitas"> -->
+		</p>
+		<br><p align="justified" style="font-size: 10px;"><b><i>Quality & Metrology Magazine/ Cogollo-Flórez, J.M., Flórez-Rendón, A.L., Gómez-Marín, C.G. Morán-Zabala, J.P. & Rodríguez-Ledesma, C.A. (ed.) - No.3 (2026). - Medellín: Institución Universitaria ITM. Facultad de Ciencias Económicas y Administrativas. Departamento de Calidad y Producción, 2026. 30 páginas</i></b></p>
+		<p align="justified" style="font-size: 10px;"> 1. Divulgación. 2. Escritura académica. 3. Quality & Metrology Magazine. I. Cogollo-Flórez, J.M. (ed.) II. Flórez-Rendón, A.L. (ed.) III. Morán-Zabalam J.P. (ed.) IV. Gómez-Marín, C.G. (ed.) V. Rodríguez-Ledesma, C.A. (ed.) VI. Institución Universitaria ITM. Facultad de Ciencias Económicas y Administrativas. Departamento de Calidad y Producción.</p><br>
+		<p align="center">Calle 73 No. 76A-354 Medellín-Colombia<br> (574) 4600727 ext. 5699<br> <a href="https://www.itm.edu.co" style="text-decoration: none;" target="_blank">www.itm.edu.co</a></p>
+	</div>
+
+	<div class="page" num="true" style="background-size:cover; background-repeat:no-repeat; background-position:center; background-image:url(imagenes_portada/QM_Contenido.png);"></div>
+      <!--  -->
+      <div class="page">
+        <h2 id="tabla_contenidos" align="center">Tabla de contenido</h2>
+			<div class="toc_link" href="#prefacio"></div>
+			<br><h3>Día mundial de la Calidad - 2026</h3>
+			<div class="toc_link" href="#A1"></div>
+			<br><h3>Lanzamiento de la Especialización en Seguridad y Salud en el Trabajo (SST)</h3>
+			<div class="toc_link" href="#A2"></div>	
+			<br><h3>Especialización en Metrología</h3>
+			<div class="toc_link" href="#A3"></div>
+			<br><h3>Trabajos de Grado (TDG)</h3>
+			<div class="toc_link" href="#A4"></div>
+			<br><h3>Experiencias formativas en ingestigación</h3>
+			<div class="toc_link" href="#A5"></div>
+			<div class="toc_link" href="#A6"></div>
+			<div class="toc_link" href="#A7"></div>
+			<div class="toc_link" href="#A8"></div>
+    </div>
+	
+	<div class="page" num="true" style="background-size:cover; background-repeat:no-repeat; background-position:center; background-image:url(imagenes_portada/QM_Contenido.png);"></div>
+	<div class="page">
+			<h3>Reconocimiento a Estudiantes, Docentes y Egresados del Programa</h3>
+			<div class="toc_link" href="#A9"></div>	
+			<div class="toc_link" href="#A10"></div>
+			<br><h3>Pasantías de Investigación</h3>
+			<div class="toc_link" href="#A11"></div>
+			<div class="toc_link" href="#A12"></div>	
+			<div class="toc_link" href="#A13"></div>
+			<br><h3>Empresarios</h3>
+			<div class="toc_link" href="#A14"></div>
+			
+	</div>	
+
+	<div class="page" num-type-arabic="true" start-with-one="true">
+		<h2 align="center" id="prefacio">Presentación Q&Magazine</h2>
+			<br><p><span class="first-word">Es</span> un honor presentar el <font color="blue">tecer número</font> del <font color="blue"><i>Quality and Metrology Magazine (Q&Magazine)</i></font>, una iniciativa académica concebida para divulgar conocimineto científico, tecnológico y aplicado en las áreas de <font color="blue">calidad</font> y <font color="blue">metrología</font>, fortaleciendo los vínuclos entre la <font color="blue">investigación</font>, la <font color="blue">formación académica</font> y las <font color="blue">necesidades del sector empresarial</font>.
+			<p><span class="first-word">Bajo </span> el lema <i>"Calidad impulsando el rendimiento"</i>, este nuevo número reúne <font color="blue">experiencias</font>, <font color="blue">resultados de investigación</font> y <font color="blue">reflexiones</font> que evidencian cómo la calidad se consolida como un <font color="blue">eje estratégico</font> para la <font color="blue">productividad</font>, la <font color="blue">competitividad</font> y la <font color="blue">excelencia organizacional</font>. Este número destaca el lanzamiento de la <font color="blue">Especialización en Gestión de la Seguridad y Salud en el Trabajo</font>, ampliando las oportunidades de <font color="blue">formación posgradual</font> y fortaleciendo las <font color="blue">capacidades profesionales</font> de nuestra comunidad académica.</p>
+			<p><span class="first-word">Los </span> lectores encontrarán una selección de contenidos que incluyen <font color="blue">trabajos de grado</font>, <font color="blue">experiencias formativas en investigación</font>, <font color="blue">participación en semilleros</font> y <font color="blue">ponencias</font>. Asimismo, presentamos los reconocimientos otorgados a <font color="blue">estudiantes</font>, <font color="blue">docentes</font> y <font color="blue">egresados</font> por su <i>excelencia académica</i> y <i>profesional</i>, así como los avances derivados de las <font color="blue">pasantías internacionales de investigación</font>, en temáticas relacionadas con la <font color="blue">gestión de la calidad del agua</font>, el <font color="blue">control estadístico de procesos inteligente</font> y <font color="blue">modelos mediante Inteligencia Artificial (IA)</font>. Esta edición incorpora, además, <font color="blue">testimonios de empresarios</font> que destacan las <font color="blue">competencias</font>, el <font color="blue">desempeño</font> y la <font color="blue">contribución de nuestros egresados</font> a la <font color="blue">transformación de las organizaciones</font>, evidenciando la pertinencia de nuestros <font color="blue">programas académicos</font> frente a las necesidades del <font color="blue">entorno empresarial</font>.</p>
+	</div>
+
+	<div class="page">  
+		<p><span class="first-word">Así,</span> <font color="blue">Q&Magazime</font> continúa consolidandose como un espacio para visibilizar el talento de la comunidad <font color="blue">académica</font>, promoviendo el <font color="blue">intercambio de experiencias</font> y la construcción colectiva de <font color="blue">conocimiento</font>. Esperamos que esta nuevo número inspire nuevas iniciativas de investigación y contribuya al fortalecimiento de una cultura de calidad orientada al <font color="blue">rendimiento</font> y la <font color="blue">mejora continua.</font>
+		<p><span class="first-word">Agradecemos</span> a todos los <font color="blue">autores</font>, <font color="blue">docentes</font>,<font color="blue">estudiantes</font> y <font color="blue">egresados</font> que hicieron posible este tercer número, reafirmando su compormiso con la excelencia y el desarrollo científico y tecnológico de nuestra comunidad académica.</p>
+		<p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<video src="Videos/video_anderson.mp4" poster="Bolte_img/Logo_Sin_Sombra/QM (4).png" controls preload="none" style="position:absolute; top:53.1%; left:50%; transform:translate(-50%, -50%); width:59%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; z-index:3; display:block;"></video>		
+		<p align="center"><a class="tooltip" href="https://scholar.google.com/citations?user=L98v_HYAAAAJ&hl=es&oi=ao" style="color:black; text-decoration:none;"><font color="blue">John Andersson Valencia Palacio</font></a></p>
+		<p align="center"><a class="tooltip"><font color="black">Docente Ocasional - Departamento de Calidad y Producción.</font></a></p>
+	</div>
+
+	<div class="page" num="true" style="background-size:cover; background-repeat:no-repeat; background-position:center; background-image:url(imagenes_portada/QM_DIA.jpg);"></div>
+	<div class="page">
+		<h2 id="A1" align="center">Calidad impulsando el rendimiento</h2>
+			<p align="justified">En el marco de la celebración del <b><font color="blue">Día Mundial de la Calidad 2026</font></b>, el ITM desarrolló una jornada académica bajo el lema <i><font color="blue">«Calidad: impulsando el rendimiento»</font></i>. El evento contó con la participación de reconocidos <font color="blue">conferencistas del sector empresarial</font>, quienes compartieron experiencias y conocimientos sobre <font color="blue">cultura de la calidad</font>, <font color="blue">excelencia operacional</font> y <font color="blue">metrología estratégica</font>.</p>
+			<p align="center"><img src="Bolte_img/confe.png" width="60%"></p>
+			<p align="justified">Asimismo, se presentaron trabajos académicos destacados de estudiantes de los programas de <b><font color="blue">Tecnología en Control de la Calidad</font></b> e <b><font color="blue">Ingeniería de la Calidad</font></b>, en temáticas relacionadas con <b><font color="blue">cadenas de suministro, control de calidad, analítica y minería de datos, y sistemas de gestión</font></b>. Esta iniciativa fortaleció la articulación entre la <font color="blue">academia</font> y el <font color="blue">sector empresarial</font>, visibilizando las capacidades de los estudiantes y promoviendo la <font color="blue">innovación</font>, la <font color="blue">mejora continua</font> y la <font color="blue">generación de valor en las organizaciones</font>.</p>
+	</div>
+
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_POS.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>	</div>
+	<div class="page">
+		<h2 id="A2" align="center">Presentación Especialización en SST</h2>	
+		<P>La <font color="blue">Especialización en Gestión de la Seguridad y Salud</font> en el Trabajo del ITM es un programa de posgrado con una duración de <font color="blue">dos semestres</font> y <font color="blue">26 créditos académicos</font>, orientado al fortalecimiento de competencias en la gestión de riesgos laborales, la implementación y el mejoramiento de los sistemas de gestión de seguridad y salud en el trabajo (SG-SST). Su formación integra conocimientos <font color="blue">técnicos, administrativos y normativos</font> para contribuir al <font color="blue">bienestar laboral</font>, <font color="blue">la prevención de riesgos</font> y la <font color="blue">sostenibilidad de las organizaciones</font>. ¡Conoce aquí, un poco más de ella!.</P>
+		<p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<iframe width="370" height="220" style="position: absolute; top: 336px; left: 135px;" src="https://www.youtube.com/embed/Mk0_X1UPjx8?si=YvbxP-D3Gakdnq5V" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		<p align="center"><b>Docente enlace</b></p>	
+		<p align="center">Lucía Hurtado Cataño</p>
+		<p align="center"><font color="blue">luciahurtado@itm.edu.co</font></p>
+	</div>
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_POS.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>	</div>
+	<div class="page">
+		<h2 id="A3" align="center">Presentación Especialización en Metrología</h2>	
+		<P>La <font color="blue">Especialización en Metrología</font> del ITM es un programa de posgrado con una duración de <font color="blue">dos semestres</font> y <font color="blue">32 créditos académicos</font>, orientado al fortalecimiento de competencias en gestionar sistemas de medición y responder a las necesidades metrológicas del entorno, integra conocimientos <font color="blue">aseguramiento de la calidad y  la confiabilidad en las mediciones</font> para contribuir a la <font color="blue">sostenibilidad de las organizaciones</font>. ¡Conoce aquí, un poco más de ella!.</P>
+		<p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<iframe width="370" height="190" style="position: absolute; top: 336px; left: 135px;" src="https://www.youtube.com/embed/g6T2MKsKX3w?si=DTFrc_SGlLj45cTw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		<p align="center"><b>Docente enlace</b></p>	
+		<p align="center">Diana Cristina Cárdenas Marulanda</p>
+		<p align="center"><font color="blue">dianacardenas@itm.edu.co</font></p>
+	</div>
+	
+
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_TDG.png);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>	</div>
+	<div class="page">
+		<h2 id="A4" align="center">TDG - Modelo de control de la calidad para la gestión del talento humano</h2>
+		<br><p align="center"><a class="tooltip"><font color="blue">Juan Esteban Patiño Escobar</font></a></p>	
+		<p align="center"><b>Ingeniería de la Calidad</b></p>		
+		<br><p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<iframe width="370" height="190" style="position: absolute; top: 288px; left: 135px;" src="https://www.youtube.com/embed/ugicLDUBJGg?si=ssW5WR8261h3KIAS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		<p align="center"><a class="tooltip"><font color="blue">Proceso de Investigación</font></a></p>
+		<p align="center"><b>Semillero: </b>Gestión de la Calidad</p>	
+		<p align="center"><b>Asesor:</b></p>
+		<p align="center"><a class="tooltip" href="https://scholar.google.com/citations?user=0nis_34AAAAJ&hl=es" style="color:black; text-decoration:none;"><font color="blue">Jean Paul Morán Zabala</font></a></p>
+	</div>
+
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_EXP.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><br><h2 id="A5" align="center">Experiencia en investigación - Semillero "Gestión de la Calidad¨</h2>
+		<br><p align="center"><a class="tooltip"><font color="blue">Modelo predictivo en la gestión preventiva de la calidad</font></a></p>	
+		<p align="center"><b>Ingeniería de la Calidad</b></p>		
+		<br><p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<video src="Videos/video_camila.mp4" poster="Bolte_img/Logo_Sin_Sombra/QM (4).png" controls preload="none" style="position:absolute; top:51.5%; left:50%; transform:translate(-50%, -50%); width:60%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; z-index:3; display:block;"></video>
+		<p><font color="blue">Camila Gamboa</font>, estudiante de <b><font color="blue">Ingeniería de la Calidad</font></b>, comparte su experiencia investigativa y el impacto que ha tenido en <b><i><font color="blue">la Investigación en Calidad, Metrología y Producción</font></i></b> en su formación profesional. Su participación en este espacio le ha permitido fortalecer sus <font color="blue">competencias investigativas</font> y acceder a <font color="blue">soluciones empresariales</font> que reconocen su <font color="blue">dedicación</font>, <font color="blue">compromiso</font> y <font color="blue">talento en la investigación</font>.</p>	
+	</div>
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_EXP.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><br><h2 id="A6" align="center">Experiencia en investigación - Semillero "Gestión de la Calidad¨</h2>
+		<br><p align="center"><a class="tooltip"><font color="blue">Evaluación de algoritmos de clasificación en la compactación de carton reclicado</font></a></p>	
+		<p align="center"><b>Ingeniería de la Calidad</b></p>		
+		<p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<video src="Videos/video_estefany.mp4" poster="Bolte_img/Logo_Sin_Sombra/QM (4).png" controls preload="none" style="position:absolute; top:51.5%; left:50%; transform:translate(-50%, -50%); width:60%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; z-index:3; display:block;"></video>
+		<p><font color="blue">Estefany Jimenez Muñoz</font>, estudiante de <b><font color="blue">Ingeniería de la Calidad</font></b>, comparte su experiencia investigativa y el impacto que ha tenido en <b><i><font color="blue">la Investigación en Calidad, Metrología y Producción</font></i></b> en su formación profesional. Su participación en este espacio le ha permitido fortalecer sus <font color="blue">competencias investigativas</font> y acceder a <font color="blue">soluciones empresariales</font> que reconocen su <font color="blue">dedicación</font>, <font color="blue">compromiso</font> y <font color="blue">talento en la investigación</font>.</p>	
+	
+	</div>
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_EXP.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><br><h2 id="A7" align="center">Experiencia en investigación - Semillero de Iniciación a la Investigación</h2>
+		<p align="center"><a class="tooltip"><font color="blue">Emmanuel Álvarez</font></a></p>	
+		<p align="center"><b>Ingeniería de la Caliad</b></p>		
+		<p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<iframe width="370" height="190" style="position: absolute; top: 288px; left: 135px;" src="https://www.youtube.com/embed/vjrivbkhMD0?si=n1st6OqAFsK6o7hW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		<p><font color="blue">Emanuel Álvarez</font>, estudiante de <b><font color="blue">Ingeniería de la Calidad</font></b>, comparte su experiencia investigativa y el impacto que ha tenido el <b><i><font color="blue">Semillero de Iniciación a la Investigación en Calidad, Metrología y Producción</font></i></b> en su formación profesional. Su participación en este espacio le ha permitido fortalecer sus <font color="blue">competencias investigativas</font> y acceder a <font color="blue">convocatorias institucionales</font> que reconocen su <font color="blue">dedicación</font>, <font color="blue">compromiso</font> y <font color="blue">talento en la investigación</font>.</p>
+	</div>
+	
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_EXP.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><br><h2 id="A8" align="center">Experiencia en investigación - Simposio Internacional de Productividad (REDPRO 2026)</h2>	
+		<br><p>Estudiantes y docentes de los programas del Departamento participan en el <font color="blue">Simposio Internacional de Productividad</font>, mediante ponencias en las que socializan los avances y resultados de sus trabajos de investigación. Este espacio promueve el <font color="blue">intercambio de conocimientos</font>, la <font color="blue">visibilidad de la producción científica</font> y la <font color="blue">consolidación de nuevas redes académicas</font> y de colaboración investigativa en el ámbito nacional e internacional.</p>
+		<p align="center"><img src="Bolte_img/simposio.png" width="85%"></p>
+	</div>
+
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_RECONOCIMIENTOS.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><h2 id="A9" align="center">Profesora Destacada en Docencia de la Institución Universitaria ITM</h2>
+		<br><p>La profesora <font color="blue">Andrea Lucía Flórez Rendón</font>, adscrita la programa de <font color="blue">Ingeniería de la Calidad</font>, fue reconocida por su <font color="blue">destacada labor docente</font> mediante la <font color="blue"><i>Resolución No. 20260039</i></font> del ITM. Esta distinción exalta su compromiso con la <font color="blue">excelencia académica</font>, la <font collr="blue">calidad de la enseñanza</font> y la <font color="blue">formación integral de los estudiantes</font>.</p>
+		<p align="center"><img src="Bolte_img/Docente.png" width="65%"></p>
+		<p>Contar con docentes que demuestran estas capacidades <font color="blue">fortalece la calidad de los procesos formativos</font>, <font color="blue">favorece la innovación pedagógica</font> y <font color="blue">contribuye al mejoramiento continuo</font> de los programas académicos. Asimismo, su <font color="blue">liderazgo</font>, <font color="blue">compromiso</font> y <font color="blue">vocación</font> generan un impacto positivo en la comunidad estudiantil, fortaleciendo el <font color="blue">desarrollo de competencias profesionales</font> y consolidando una <font color="blue">cultura institucional</font> orientada a la excelencia académica.</p>
+	</div> 
+
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_RECONOCIMIENTOS.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><br><h2 id="A10" align="center">Reconocimientos de la Asociación Colombiana de Facultades de Ingeniería (ACOFI)</h2>		
+		<br><p align="center"><img src="Bolte_img/ACOFI.jpeg" width="65%"></p>
+		<br><p align="Center"><font color="blue"><b>¡Talento ITM reconocido por su excelencia en ingeniería!</b></font></p>		
+		<br><p>La estudiante <font color="blue">Sofía Rivera Cardona</font>, la docente <font color="blue">Liliana Jaramillo</font> y el egresado <font color="blue">Duván Alzate</font> fueron reconocidos en 2026 por la <font color="blue"><i><b>Asociación Colombiana de Facultades de Ingeniería (ACOFI)</b></i></font> y la <font color="blue"><i><b>Red de Decanos y Directores de Ingeniería Industrial y Afines (REDIN)</b></i></font>, Nodo Antioquia. Estas distinciones exaltan el <font color="blue">talento</font>, la <font color="blue">dedicación</font> y el <font color="blue">compromiso</font> de nuestra comunidad académica, posicionando al ITM como un <font color="blue">referente en la formación</font> de profesionales que contribuyen al <font color="blue">desarrollo </font>y <font color="blue">fortalecimiento</font> de la <font color="blue">ingeniería en la región</font>.</p>
+	</div>
+
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_PASANTIAS.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><br><br><br><h2 id="A11" align="center">Marco comparativo para la gestión de la calidad el agua - Programa Delfín</h2>
+		<br><p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<iframe width="370" height="210" style="position: absolute; top: 258px; left: 135px;" src="https://www.youtube.com/embed/2VmghESFOFQ?si=hK2egtnRoAUGFInL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		<p align="center"><b>Asesores:</b></p>
+		<p align="center"><font color="blue">Nelson de Jesús Bedoya Cardona</font> & <font color="blue">Jairo Alonso Palacio Morales</font></p>
+		<p align="center"><font color="blue">Docentes Ocasionales - Tiempo completo</font></p>
+	</div>
+	
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_PASANTIAS.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><br><h2 id="A12" align="center">Transición de control estadístico de procesos a control estadístico de procesos inteligente - Programa Delfín</h2>
+		<br><p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<iframe width="370" height="210" style="position: absolute; top: 248px; left: 135px;" src="https://www.youtube.com/embed/VkDZIOVZzcc?si=Ui1KVmwEFoWbyQ0X" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		<p align="center"><b>Asesor:</b></p>
+		<p align="center"><a class="tooltip" href="https://scholar.google.com/citations?user=0nis_34AAAAJ&hl=es" style="color:black; text-decoration:none;"><font color="blue">Jean Paul Morán Zabala</font></a></p>
+		<p align="center"><font color="blue">Docente Ocasional - Tiempo completo</font></p>
+	</div>
+
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_PASANTIAS.jpg);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><br><br><br><h2 id="A13" align="center">Modelos de valoración universitaria con Inteligencia Artificial - Programa Delfín</h2>
+		<br><p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<iframe width="370" height="210" style="position: absolute; top: 258px; left: 135px;" src="https://www.youtube.com/embed/UyrAU9RHHwM?si=EM6WuvwQtQ-woI74" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		<p align="center"><b>Asesor:</b></p>
+		<p align="center"><a class="tooltip" href="https://scholar.google.com/citations?user=0nis_34AAAAJ&hl=es" style="color:black; text-decoration:none;"><font color="blue">Jean Paul Morán Zabala</font></a></p>
+		<p align="center"><font color="blue">Docente Ocasional - Tiempo completo</font></p>
+	</div>
+
+	<div class="page" num="" style="margin: 0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image: url(imagenes_portada/QM_SP.png);"><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br></div>
+	<div class="page">
+		<br><br><br><br><h2 id="A14" align="center">APROCOM SIGLO XXI S.A.S</h2>
+		<p align="center"><b>Realimentación del sector productivo de nuestros egresados, en visita de pares de Ingeniería en Calidad</b></p>
+		<br><br><p align="center"><img src="imagenes_portada/Videofondo1.png" width="85%"></p>
+		<video src="Videos/video_aprocom.mp4" poster="Bolte_img/Logo_Sin_Sombra/QM (4).png" controls preload="none" style="position:absolute; top:51.5%; left:50%; transform:translate(-50%, -50%); width:60%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; z-index:3; display:block;"></video>
+		<p align="center">Daniel Rodríguez García</a></p>
+		<p align="center"><font color="blue">Director de Proyectos APROCOM S.A.S</font></p>
+	</div>
+
+	<!-- Cierre -->
+    <div class="page invertcolor" style="margin:0; padding:0; background-size:cover; background-repeat:no-repeat; background-position:center; background-image:url(imagenes_portada/QM_salida.png);"></div>
+ 	<!-- [cierra] pages_container -->
+    </div>
+  <!-- [cierra] book_container -->
+  </div>
+
+</body>
+</html>
